@@ -126,6 +126,21 @@
 (global-set-key (kbd "C-x k") 'kill-current-buffer)
 
 ;;* desktop
+(defvar eww-desktop-remove-duplicates)
+(defvar eww-history-position)
+
+(defun nh/eww-desktop-misc-data (save-function directory)
+  "Save EWW history with a valid position and without dropping duplicates."
+  ;; EWW's duplicate removal can drop the entry it then locates with `eq',
+  ;; saving a nil history position.  Restoring it breaks later desktop saves.
+  ;; fixes error Error running timer ‘desktop-auto-save’: (wrong-type-argument integerp nil)
+  (let ((eww-desktop-remove-duplicates nil)
+        (eww-history-position (or eww-history-position 0)))
+    (funcall save-function directory)))
+
+(with-eval-after-load 'eww
+  (advice-add 'eww-desktop-misc-data :around #'nh/eww-desktop-misc-data))
+
 (defun nh/desktop-save-no-p ()
   "Save desktop without prompting (replaces `desktop-save-in-desktop-dir')"
   (interactive)
