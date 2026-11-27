@@ -954,7 +954,9 @@ the path."
 (use-package org
   :preface
   (defvar nh/org-index
-    (concat (file-name-as-directory nh/onedrive) "notes/index.org")
+    (if (file-directory-p nh/onedrive)
+        (concat (file-name-as-directory nh/onedrive) "notes/index.org")
+      (concat (file-name-as-directory nh/icloud) "notes/index.org"))
     "Path to primary org-mode notes file")
 
   ;; https://zzamboni.org/post/how-to-insert-screenshots-in-org-documents-on-macos/
